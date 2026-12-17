@@ -21,7 +21,7 @@ fn main() -> Result<()> {
     };
 
     if !link_conf.exists() {
-        bail!("config file {link_conf:?} does not exist")
+        bail!("config file {link_conf:?} does not exist");
     }
 
     let parser = LinkConfParser::new(File::open(link_conf)?);
@@ -91,11 +91,11 @@ fn symlink(original: PathBuf, link: PathBuf) -> Result<()> {
 
 fn unlink(original: PathBuf, link: PathBuf) -> Result<()> {
     if link.symlink_metadata().is_err() {
-        bail!("symlink {link:?} does not exist")
+        bail!("symlink {link:?} does not exist");
     }
 
     if !link.is_symlink() {
-        bail!("file {link:?} exists but is not a symlink")
+        bail!("file {link:?} exists but is not a symlink");
     }
 
     std::fs::remove_file(&link).wrap_err("error removing symlink")?;
